@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HoloSpider v8</string>
+    <string name="tile_label">HoloSpider</string>
+    <string name="accessibility_desc">Optional Holo-Scanner: Pinapayagan ang HoloSpider v8 na makita ang mga icons, buttons, at text sa screen para matalunan at ma-scan niya ang totoong UI elements (hindi binabasa ang passwords o keyboards).</string>
+</resources>
