@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HoloSpider v7 Overlay</title>
+  <link rel="stylesheet" href="spider_holo.css" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent !important;
+      overflow: hidden !important;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    /* Invisible anomaly nodes para gumana ang Pounce, Devour & Overdrive kahit walang webpage */
+    #overlay-prey-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .holo-prey-node {
+      position: absolute;
+      color: transparent;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* Maliit na adjustment para mas bagay ang HUD sa phone screen */
+    #cyber-hud-box {
+      width: min(330px, calc(100vw - 20px)) !important;
+      font-size: 10px !important;
+      bottom: 10px !important;
+      left: 10px !important;
+    }
+
+    body.android-hud-hidden #cyber-hud-box {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="android-hud-hidden">
+  <div id="overlay-prey-layer" aria-hidden="true">
+    <span class="holo-prey-node" style="top: 14%; left: 14%;">ANOMALY_42</span>
+    <span class="holo-prey-node" style="top: 18%; left: 68%;">GLITCH_65</span>
+    <span class="holo-prey-node" style="top: 28%; left: 38%;">BREACH_928</span>
+    <span class="holo-prey-node" style="top: 36%; left: 74%;">TOKEN_1610</span>
+    <span class="holo-prey-node" style="top: 44%; left: 16%;">VIRUS_501</span>
+    <span class="holo-prey-node" style="top: 52%; left: 56%;">RISK_138</span>
+    <span class="holo-prey-node" style="top: 62%; left: 22%;">ROOT_SYS</span>
+    <span class="holo-prey-node" style="top: 68%; left: 66%;">HACK_NODE</span>
+    <span class="holo-prey-node" style="top: 78%; left: 32%;">ALERT_KEY</span>
+    <span class="holo-prey-node" style="top: 84%; left: 70%;">ERROR_07</span>
+  </div>
+
+  <script src="spider_holo.js"></script>
+  <script>
+    // Android Overlay Controller Bridge
+    window.androidSpiderCmd = function (cmd) {
+      if (cmd === "POUNCE") {
+        document.getElementById("cyber-btn-hunt")?.click();
+      } else if (cmd === "FIRE") {
+        document.getElementById("cyber-btn-fire")?.click();
+      } else if (cmd === "GLITCH") {
+        document.getElementById("cyber-btn-glitch")?.click();
+      } else if (cmd === "TOGGLE_HUD") {
+        document.body.classList.toggle("android-hud-hidden");
+      } else if (cmd === "SHOW_HUD") {
+        document.body.classList.remove("android-hud-hidden");
+      } else if (cmd === "HIDE_HUD") {
+        document.body.classList.add("android-hud-hidden");
+      }
+    };
+  </script>
+</body>
+</html>
