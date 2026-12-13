@@ -39,7 +39,7 @@ public class SpiderAccessibilityService extends AccessibilityService {
     public void onAccessibilityEvent(AccessibilityEvent event) {
         if (event == null) return;
         long now = System.currentTimeMillis();
-        if (now - lastScanAt < 950) return;
+        if (now - lastScanAt < 650) return;
         lastScanAt = now;
 
         CharSequence pkgCs = event.getPackageName();
@@ -74,7 +74,7 @@ public class SpiderAccessibilityService extends AccessibilityService {
             int screenH,
             List<JSONObject> out
     ) {
-        if (node == null || depth > 10 || out.size() >= 22) return;
+        if (node == null || depth > 14 || out.size() >= 42) return;
         if (!node.isVisibleToUser()) return;
         if (node.isPassword() || node.isEditable()) return;
 
@@ -86,6 +86,8 @@ public class SpiderAccessibilityService extends AccessibilityService {
             rawLabel = node.getText().toString().trim();
         } else if (node.getContentDescription() != null && node.getContentDescription().length() > 0) {
             rawLabel = node.getContentDescription().toString().trim();
+        } else if (node.isClickable()) {
+            rawLabel = "UI_BOX";
         }
 
         if (rawLabel != null && !rawLabel.isEmpty()) {
@@ -94,14 +96,14 @@ public class SpiderAccessibilityService extends AccessibilityService {
 
             int w = r.width();
             int h = r.height();
-            boolean validSize = w >= (22 * density) && h >= (14 * density)
-                    && w <= (screenW * 0.85f) && h <= (150 * density);
+            boolean validSize = w >= (20 * density) && h >= (14 * density)
+                    && w <= (screenW * 0.72f) && h <= (150 * density);
             boolean onScreen = r.left >= 0 && r.top >= (24 * density)
                     && r.right <= screenW && r.bottom <= screenH;
 
-            if (validSize && onScreen && (node.isClickable() || rawLabel.length() <= 24)) {
+            if (validSize && onScreen && (node.isClickable() || rawLabel.length() <= 32)) {
                 String clean = rawLabel.replaceAll("\\s+", " ");
-                if (clean.length() > 16) clean = clean.substring(0, 16);
+                if (clean.length() > 18) clean = clean.substring(0, 18);
                 try {
                     JSONObject obj = new JSONObject();
                     obj.put("x", Math.round(r.centerX() / density));
@@ -117,7 +119,7 @@ public class SpiderAccessibilityService extends AccessibilityService {
 
         int count = node.getChildCount();
         for (int i = 0; i < count; i++) {
-            if (out.size() >= 22) break;
+            if (out.size() >= 42) break;
             collectTargets(node.getChild(i), depth + 1, density, screenW, screenH, out);
         }
     }
