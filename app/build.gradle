@@ -10,8 +10,8 @@ android {
         applicationId "com.cyber.holospider"
         minSdk 26
         targetSdk 34
-        versionCode 1
-        versionName "7.0"
+        versionCode 2
+        versionName "8.0"
     }
 
     buildTypes {
