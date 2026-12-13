@@ -15,6 +15,7 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
+import android.widget.CompoundButton;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -78,13 +79,11 @@ public class MainActivity extends Activity {
         statusLp.bottomMargin = dp(14);
         root.addView(statusView, statusLp);
 
-        // Main Activation Buttons
         root.addView(makeButton("1. GRANT OVERLAY PERMISSION", "#0E7490", "#38BDF8", v -> openOverlaySettings()));
         root.addView(makeButton("2. START HOLOSPIDER v8", "#0369A1", "#F59E0B", v -> startSpiderOverlay()));
         root.addView(makeButton("3. STOP OVERLAY", "#7F1D1D", "#FF1E56", v -> stopSpiderOverlay()));
         root.addView(makeButton("ENABLE SCREEN SCANNER (ACCESSIBILITY - OPTIONAL)", "#172554", "#38BDF8", v -> openAccessibilitySettings()));
 
-        // Skin Selector
         root.addView(makeSectionTitle("MECHA ARMOR SKIN"));
         HorizontalScrollView skinScroll = new HorizontalScrollView(this);
         skinScroll.setHorizontalScrollBarEnabled(false);
@@ -121,13 +120,12 @@ public class MainActivity extends Activity {
         sScrollLp.bottomMargin = dp(12);
         root.addView(skinScroll, sScrollLp);
 
-        // Size & Opacity Sliders
         root.addView(makeSectionTitle("SIZE, TRANSPARENCY & AGGRESSION"));
 
         scaleLabel = makeSliderLabel("SPIDER SIZE: " + cfg.scalePct + "%");
         root.addView(scaleLabel);
         SeekBar scaleSeek = new SeekBar(this);
-        scaleSeek.setMax(80); // 55..135
+        scaleSeek.setMax(80);
         scaleSeek.setProgress(Math.max(0, Math.min(80, cfg.scalePct - 55)));
         scaleSeek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
@@ -144,7 +142,7 @@ public class MainActivity extends Activity {
         opacityLabel = makeSliderLabel("OPACITY / CLARITY: " + cfg.opacityPct + "%");
         root.addView(opacityLabel);
         SeekBar opacitySeek = new SeekBar(this);
-        opacitySeek.setMax(65); // 35..100
+        opacitySeek.setMax(65);
         opacitySeek.setProgress(Math.max(0, Math.min(65, cfg.opacityPct - 35)));
         opacitySeek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
@@ -182,7 +180,6 @@ public class MainActivity extends Activity {
         }
         root.addView(aggRow);
 
-        // Feature Toggles
         root.addView(makeSectionTitle("SYSTEMS, AUDIO & HARDWARE SENSORS"));
         LinearLayout switchBox = new LinearLayout(this);
         switchBox.setOrientation(LinearLayout.VERTICAL);
@@ -194,29 +191,28 @@ public class MainActivity extends Activity {
         );
         swLp.bottomMargin = dp(14);
 
-        switchBox.addView(makeSwitch("Cyber Sound Effects (Synth)", cfg.soundEnabled, checked -> {
+        switchBox.addView(makeSwitch("Cyber Sound Effects (Synth)", cfg.soundEnabled, (btn, checked) -> {
             cfg.soundEnabled = checked;
             saveAndApply();
         }));
-        switchBox.addView(makeSwitch("Phone Haptic Vibration", cfg.hapticsEnabled, checked -> {
+        switchBox.addView(makeSwitch("Phone Haptic Vibration", cfg.hapticsEnabled, (btn, checked) -> {
             cfg.hapticsEnabled = checked;
             saveAndApply();
         }));
-        switchBox.addView(makeSwitch("Floating Mini Cyber-Orb", cfg.orbEnabled, checked -> {
+        switchBox.addView(makeSwitch("Floating Mini Cyber-Orb", cfg.orbEnabled, (btn, checked) -> {
             cfg.orbEnabled = checked;
             saveAndApply();
         }));
-        switchBox.addView(makeSwitch("Shake Phone to Glitch", cfg.shakeEnabled, checked -> {
+        switchBox.addView(makeSwitch("Shake Phone to Glitch", cfg.shakeEnabled, (btn, checked) -> {
             cfg.shakeEnabled = checked;
             saveAndApply();
         }));
-        switchBox.addView(makeSwitch("Charger Auto-Overdrive", cfg.chargeOverdriveEnabled, checked -> {
+        switchBox.addView(makeSwitch("Charger Auto-Overdrive", cfg.chargeOverdriveEnabled, (btn, checked) -> {
             cfg.chargeOverdriveEnabled = checked;
             saveAndApply();
         }));
         root.addView(switchBox, swLp);
 
-        // Quick Mecha Commands
         root.addView(makeSectionTitle("QUICK MECHA COMMANDS"));
         root.addView(makeButton("POUNCE & DEVOUR", "#1E293B", "#38BDF8", v -> sendCmd("POUNCE")));
         root.addView(makeButton("FIRE TURRET & LASERS", "#1E293B", "#F59E0B", v -> sendCmd("FIRE")));
@@ -344,7 +340,7 @@ public class MainActivity extends Activity {
         return tv;
     }
 
-    private Switch makeSwitch(String label, boolean initial, android.widget.CompoundButton.OnCheckedChangeListener listener) {
+    private Switch makeSwitch(String label, boolean initial, CompoundButton.OnCheckedChangeListener listener) {
         Switch sw = new Switch(this);
         sw.setText(label);
         sw.setChecked(initial);
