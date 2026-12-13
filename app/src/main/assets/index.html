@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>HoloSpider v7 Overlay</title>
+  <title>HoloSpider v8 Overlay</title>
   <link rel="stylesheet" href="spider_holo.css" />
   <style>
     html, body {
@@ -18,7 +18,6 @@
       touch-action: none;
     }
 
-    /* Invisible anomaly nodes para gumana ang Pounce, Devour & Overdrive kahit walang webpage */
     #overlay-prey-layer {
       position: fixed;
       inset: 0;
@@ -38,9 +37,8 @@
       pointer-events: none;
     }
 
-    /* Maliit na adjustment para mas bagay ang HUD sa phone screen */
     #cyber-hud-box {
-      width: min(330px, calc(100vw - 20px)) !important;
+      width: min(325px, calc(100vw - 20px)) !important;
       font-size: 10px !important;
       bottom: 10px !important;
       left: 10px !important;
@@ -66,23 +64,5 @@
   </div>
 
   <script src="spider_holo.js"></script>
-  <script>
-    // Android Overlay Controller Bridge
-    window.androidSpiderCmd = function (cmd) {
-      if (cmd === "POUNCE") {
-        document.getElementById("cyber-btn-hunt")?.click();
-      } else if (cmd === "FIRE") {
-        document.getElementById("cyber-btn-fire")?.click();
-      } else if (cmd === "GLITCH") {
-        document.getElementById("cyber-btn-glitch")?.click();
-      } else if (cmd === "TOGGLE_HUD") {
-        document.body.classList.toggle("android-hud-hidden");
-      } else if (cmd === "SHOW_HUD") {
-        document.body.classList.remove("android-hud-hidden");
-      } else if (cmd === "HIDE_HUD") {
-        document.body.classList.add("android-hud-hidden");
-      }
-    };
-  </script>
 </body>
 </html>
